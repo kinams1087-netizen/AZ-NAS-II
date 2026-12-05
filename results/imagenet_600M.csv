@@ -1,0 +1,7 @@
+variant,FLOPs(M),Params(M),ImageNet1k_val_acc(%),best_val_acc(%)
+baseline,561.8,4.853,62.35,62.35
+A1_channel_norm,550.5,7.178,61.63,61.63
+A2_robust_prog,586.5,3.515,65.07,65.07
+A3_full_spectrum,563.8,6.732,65.58,65.58
+A4_weighted_agg,594.8,5.035,63.72,63.72
+ALL_combined,549.4,4.402,62.07,62.07
