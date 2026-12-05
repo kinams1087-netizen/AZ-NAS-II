@@ -153,7 +153,28 @@ AZ-NAS는 랜덤 초기화된 네트워크에 노이즈 입력을 **한 번 통�
 | [`02_imagenet_mbv2_600M.ipynb`](notebooks/02_imagenet_mbv2_600M.ipynb) | 실험 2: FLOPs 600M | A100 |
 | [`02_imagenet_mbv2_1G.ipynb`](notebooks/02_imagenet_mbv2_1G.ipynb) | 실험 2: FLOPs 1G | A100 |
 
-- **ImageNet 접근:** 실험 2는 Hugging Face의 `ILSVRC/imagenet-1k` 데이터셋을 스트리밍으로 받습니다. Hugging Face에서 데이터셋 이용 약관에 동의하고, Read 권한 Access Token을 준비해야 합니다. 토큰은 실행 중 입력창(`getpass`)으로만 받으며 노트북에 저장되지 않습니다.
+### 데이터 준비
+
+데이터는 저장소에 포함되어 있지 않으며, 노트북이 실행 중에 직접 내려받습니다.
+
+**실험 1 — NAS-Bench-201 벤치마크 파일** (`NATS-tss-v1_0-3ffb9-simple.tar`)
+
+15,625개 아키텍처의 실제 정확도가 담긴 파일로, 노트북 2번 섹션이 아래 순서로 준비합니다. 지표 계산에는 랜덤 입력을 쓰므로 CIFAR 이미지는 따로 받지 않습니다.
+
+1. 내 Google Drive(최상위 또는 `az_nas_nb201_cache` 폴더)에 파일이 있으면 복사해서 사용
+2. 없으면 [NATS-Bench 공식 Google Drive](https://drive.google.com/drive/folders/1zjB6wMANiKwB2A1yil2hQ8H_qyeSe2yt)에서 `gdown`으로 다운로드하고, 다음 실행을 위해 내 Drive에도 저장
+
+> **"Too many users have viewed or downloaded this file recently" 오류가 나면:** 브라우저에서 위 공식 폴더를 열고 `NATS-tss-v1_0-3ffb9-simple.tar`를 오른쪽 클릭 → **사본 만들기**를 한 뒤 셀을 다시 실행하세요. ([NATS-Bench 공식 안내](https://github.com/D-X-Y/NATS-Bench#preparation-and-download))
+
+**실험 2 — ImageNet-1k** (Hugging Face [`ILSVRC/imagenet-1k`](https://huggingface.co/datasets/ILSVRC/imagenet-1k))
+
+1. Hugging Face에 로그인한 뒤 데이터셋 페이지에서 이용 약관에 동의합니다.
+2. [Access Token 페이지](https://huggingface.co/settings/tokens)에서 **Read** 권한 토큰(`hf_...`)을 만듭니다.
+3. 노트북을 실행하면 토큰 입력창(`getpass`)이 뜹니다. 토큰은 노트북에 저장되지 않습니다.
+4. 데이터는 큰 zip 하나가 아니라 **작은 조각(샤드) 단위로 스트리밍**하며 `/content/imagenet_data`에 쌓습니다. 진행 상황은 `train.progress`, `val.progress` 파일로 확인할 수 있습니다.
+
+### 실행 팁
+
 - **중간 저장:** 체크포인트와 캐시는 Google Drive(`/content/drive/MyDrive/...`)에 저장되어, 세션이 끊겨도 이어서 실행할 수 있습니다.
 - **학습 곡선 다시 그리기:** `python scripts/plot_curves.py results/imagenet_training_history_600M_1G.json figures/`
 
